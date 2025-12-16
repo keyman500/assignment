@@ -9,7 +9,10 @@ interface PaginationProps {
 }
 
 export function Pagination({ totalPages }: PaginationProps) {
-  const [page, setPage] = useQueryState("page", parseAsInteger.withDefault(1));
+  const [page, setPage] = useQueryState(
+    "page",
+    parseAsInteger.withDefault(1).withOptions({ shallow: false })
+  );
 
   if (totalPages <= 1) return null;
 
