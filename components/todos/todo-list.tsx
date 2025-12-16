@@ -1,5 +1,6 @@
 import { TodoCard } from "./todo-card";
 import { Pagination } from "./pagination";
+import { SearchFilter } from "./search-filter";
 import type { Todo } from "@/database/schema";
 
 interface TodoListProps {
@@ -8,22 +9,23 @@ interface TodoListProps {
 }
 
 export function TodoList({ todos, totalPages }: TodoListProps) {
-  if (todos.length === 0) {
-    return (
-      <div className="p-8 border-2 border-dashed border-muted rounded-lg text-center text-muted-foreground">
-        No tasks yet. Start adding some tasks!
-      </div>
-    );
-  }
-
   return (
     <div>
-      <div className="space-y-3">
-        {todos.map((todo) => (
-          <TodoCard key={todo.id} todo={todo} />
-        ))}
-      </div>
-      <Pagination totalPages={totalPages} />
+      <SearchFilter />
+      {todos.length === 0 ? (
+        <div className="p-8 border-2 border-dashed border-muted rounded-lg text-center text-muted-foreground">
+          No tasks found. Try adjusting your search or add some tasks!
+        </div>
+      ) : (
+        <>
+          <div className="space-y-3">
+            {todos.map((todo) => (
+              <TodoCard key={todo.id} todo={todo} />
+            ))}
+          </div>
+          <Pagination totalPages={totalPages} />
+        </>
+      )}
     </div>
   );
 }
